@@ -1,4 +1,4 @@
-package org.example.et_poo;
+package org.example.et_poo.Controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
