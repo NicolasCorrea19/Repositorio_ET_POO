@@ -5,14 +5,14 @@ import java.time.Year;
 public abstract class Dispositivo {
     private String marca;
     private String modelo;
-    private int añoLanzamiento;
-    private String nivelDaño;
+    private int lanzamiento;
+    private String gravedad;
 
-    public Dispositivo(String marca, String modelo, int añoLanzamiento, String nivelDaño) {
+    public Dispositivo(String marca, String modelo, int lanzamiento, String gravedad) {
         setMarca(marca);
         setModelo(modelo);
-        setAñoLanzamiento(añoLanzamiento);
-        setNivelDaño(nivelDaño);
+        setLanzamiento(lanzamiento);
+        setGravedad(gravedad);
     }
 
     public String getMarca() {
@@ -37,37 +37,39 @@ public abstract class Dispositivo {
         this.modelo = modelo.trim();
     }
 
-    public int getAñoLanzamiento() {
-        return añoLanzamiento;
+    public int getLanzamiento() {
+        return lanzamiento;
     }
 
-    public void setAñoLanzamiento(int añoLanzamiento) {
-        int añoActual = Year.now().getValue();
-        if (añoLanzamiento < 2010 || añoLanzamiento > añoActual) {
-            throw new IllegalArgumentException("El año de lanzamiento debe estar entre 2010 y " + añoActual + ".");
+    public void setLanzamiento(int lanzamiento) {
+        int actual = Year.now().getValue();
+        if (lanzamiento < 2010 || lanzamiento > actual) {
+            throw new IllegalArgumentException("El año de lanzamiento debe estar entre 2010 y " + actual + ".");
         }
-        this.añoLanzamiento = añoLanzamiento;
+        this.lanzamiento = lanzamiento;
     }
 
-    public String getNivelDaño() {
-        return nivelDaño;
+    public String getGravedad() {
+        return gravedad;
     }
 
-    public void setNivelDaño(String nivelDaño) {
-        if (nivelDaño == null || nivelDaño.trim().isEmpty()) {
+    public void setGravedad(String gravedad) {
+        if (gravedad == null || gravedad.trim().isEmpty()) {
             throw new IllegalArgumentException("El nivel de daño es obligatorio.");
         }
-        String dañoNormalizado = nivelDaño.trim().toLowerCase();
-        if (!dañoNormalizado.equals("leve") && !dañoNormalizado.equals("medio") && !dañoNormalizado.equals("grave")) {
+        String gravedadNormalizada = gravedad.trim().toLowerCase();
+        if (!gravedadNormalizada.equals("leve")
+                && !gravedadNormalizada.equals("medio")
+                && !gravedadNormalizada.equals("grave")) {
             throw new IllegalArgumentException("El nivel de daño debe ser: leve, medio o grave.");
         }
-        this.nivelDaño = dañoNormalizado;
+        this.gravedad = gravedadNormalizada;
     }
 
     public abstract int calcularCostoEstimado();
 
     @Override
     public String toString() {
-        return marca + " " + modelo + " (" + añoLanzamiento + ") - Daño: " + nivelDaño;
+        return marca + " " + modelo + " (" + lanzamiento + ") - Daño: " + gravedad;
     }
 }
