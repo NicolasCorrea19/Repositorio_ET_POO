@@ -69,6 +69,10 @@ public class OrdenTrabajo {
         this.dispositivo = dispositivo;
     }
 
+    public String getTipoDispositivo() {
+        return dispositivo.getTipo();
+    }
+
     public LocalDate getFechaIngreso() {
         return fechaIngreso;
     }

@@ -4,6 +4,8 @@ public class Smartphone extends Dispositivo {
     private String sistemaOperativo;
     private double pantallaPulgadas;
 
+    private final String tipo = "Smartphone";
+
     public Smartphone(String marca, String modelo, int lanzamiento, String gravedad,
                       String sistemaOperativo, double pantallaPulgadas) {
         super(marca, modelo, lanzamiento, gravedad);
@@ -38,6 +40,12 @@ public class Smartphone extends Dispositivo {
             throw new IllegalArgumentException("El tamaño de pantalla debe estar entre 4.0 y 7.5 pulgadas.");
         }
         this.pantallaPulgadas = pantallaPulgadas;
+    }
+
+
+    @Override
+    public String getTipo() {
+        return tipo;
     }
 
     @Override

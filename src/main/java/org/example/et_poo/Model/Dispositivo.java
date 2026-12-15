@@ -66,6 +66,8 @@ public abstract class Dispositivo {
         this.gravedad = gravedadNormalizada;
     }
 
+    public abstract String getTipo();
+
     public abstract int calcularCostoEstimado();
 
     @Override

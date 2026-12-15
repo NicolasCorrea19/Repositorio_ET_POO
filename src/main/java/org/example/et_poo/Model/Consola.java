@@ -4,6 +4,8 @@ public class Consola extends Dispositivo {
     private String generacion;
     private int cantidadControles;
 
+    private final String tipo = "Consola";
+
     public Consola(String marca, String modelo, int lanzamiento, String gravedad,
                    String generacion, int cantidadControles) {
         super(marca, modelo, lanzamiento, gravedad);
@@ -38,6 +40,12 @@ public class Consola extends Dispositivo {
         }
         this.cantidadControles = cantidadControles;
     }
+
+    @Override
+    public String getTipo() {
+        return tipo;
+    }
+
 
     @Override
     public int calcularCostoEstimado() {

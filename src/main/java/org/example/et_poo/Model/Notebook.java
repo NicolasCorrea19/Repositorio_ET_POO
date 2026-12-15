@@ -5,6 +5,8 @@ public class Notebook extends Dispositivo {
     private String tipoAlmacenamiento;
     private boolean incluyeCargador;
 
+    private final String tipo = "Notebook";
+
     public Notebook(String marca, String modelo, int lanzamiento, String gravedad,
                     int ramGb, String tipoAlmacenamiento, boolean incluyeCargador) {
         super(marca, modelo, lanzamiento, gravedad);
@@ -45,6 +47,12 @@ public class Notebook extends Dispositivo {
 
     public void setIncluyeCargador(boolean incluyeCargador) {
         this.incluyeCargador = incluyeCargador;
+    }
+
+
+    @Override
+    public String getTipo() {
+        return tipo;
     }
 
     @Override
