@@ -7,4 +7,6 @@ public interface ClienteDAO {
     void guardar(Cliente cliente);
     Cliente buscarPorRut(String rut);
     List<Cliente> listarTodos();
+    boolean actualizar(Cliente cliente);
+    boolean eliminar(String rut);
 }

@@ -11,4 +11,5 @@ public interface OrdenTrabajoDAO {
     List<OrdenTrabajo> listarActivas();
     List<OrdenTrabajo> listarPorClientes(String rutCliente);
     void actualizar(OrdenTrabajo orden);
+    boolean eliminar(String codigo);
 }

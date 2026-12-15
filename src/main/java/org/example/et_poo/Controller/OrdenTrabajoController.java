@@ -79,6 +79,35 @@ public class OrdenTrabajoController {
         return ordenDAO.listarActivas();
     }
 
+    public OrdenTrabajo actualizarDispositivoDeOrden(String codigoOrden, Dispositivo dispositivoActualizado) {
+        if (dispositivoActualizado == null) {
+            throw new IllegalArgumentException("Debe proporcionar los datos del dispositivo.");
+        }
+
+        OrdenTrabajo orden = buscarPorCodigo(codigoOrden);
+
+        if (orden.estaFinalizada()) {
+            throw new IllegalStateException("No se puede modificar una orden que ya fue entregada.");
+        }
+
+        if (!orden.getDispositivo().getClass().equals(dispositivoActualizado.getClass())) {
+            throw new IllegalArgumentException("No se puede cambiar el tipo de dispositivo de una orden ya generada.");
+        }
+
+        orden.setDispositivo(dispositivoActualizado);
+        ordenDAO.actualizar(orden);
+        return orden;
+    }
+
+    public void eliminarOrdenTrabajo(String codigoOrden) {
+        OrdenTrabajo orden = buscarPorCodigo(codigoOrden);
+
+        boolean eliminada = ordenDAO.eliminar(orden.getCodigo());
+        if (!eliminada) {
+            throw new IllegalStateException("No fue posible eliminar la orden " + orden.getCodigo());
+        }
+    }
+
     private void validarCapacidadTaller(Dispositivo nuevoDispositivo) {
         List<OrdenTrabajo> activas = ordenDAO.listarActivas();
 
