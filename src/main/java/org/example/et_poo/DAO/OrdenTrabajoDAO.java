@@ -1,4 +1,4 @@
-package org.example.et_poo.DAO;
+package org.example.et_poo.Dao;
 
 import org.example.et_poo.Model.OrdenTrabajo;
 

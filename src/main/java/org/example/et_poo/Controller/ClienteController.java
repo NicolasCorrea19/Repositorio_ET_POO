@@ -1,6 +1,6 @@
 package org.example.et_poo.Controller;
 
-import org.example.et_poo.DAO.ClienteDAO;
+import org.example.et_poo.Dao.ClienteDAO;
 import org.example.et_poo.Model.Cliente;
 
 import java.util.List;
