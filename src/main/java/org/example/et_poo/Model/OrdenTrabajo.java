@@ -20,6 +20,17 @@ public class OrdenTrabajo {
     private Dispositivo dispositivo;
     private LocalDate fechaIngreso;
     private int indiceEstado;
+    public OrdenTrabajo(String codigo, Cliente cliente, Dispositivo dispositivo, LocalDate fechaIngreso, int indiceEstado) {
+        this.codigo = codigo;
+        setCliente(cliente);
+        setDispositivo(dispositivo);
+        this.fechaIngreso = fechaIngreso;
+        this.indiceEstado = indiceEstado;
+    }
+
+    public int getIndiceEstado() {
+        return indiceEstado;
+    }
 
     public OrdenTrabajo(Cliente cliente, Dispositivo dispositivo) {
         setCliente(cliente);
