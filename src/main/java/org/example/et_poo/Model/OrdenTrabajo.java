@@ -115,4 +115,9 @@ public class OrdenTrabajo {
                 + " | Equipo: " + dispositivo.getMarca() + " " + dispositivo.getModelo()
                 + " | Costo: $" + calcularCostoEstimado();
     }
+    public static void inicializarContadores(int maxSm, int maxNb, int maxCon) {
+        contadorSmartphone = maxSm;
+        contadorNotebook = maxNb;
+        contadorConsola = maxCon;
+    }
 }

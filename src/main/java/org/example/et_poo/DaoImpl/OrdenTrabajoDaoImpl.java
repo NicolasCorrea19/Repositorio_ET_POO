@@ -152,5 +152,33 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
                 rs.getInt("INDICE_ESTADO")
         );
     }
+    public void sincronizarContadores() {
+        String sql = "SELECT CODIGO_OT FROM ORDENES_TRABAJO";
+        int maxSm = 0;
+        int maxNb = 0;
+        int maxCon = 0;
+
+        try (Connection conn = ConexionOracle.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String codigo = rs.getString("CODIGO_OT"); // Ej: SM-0004, CON-012
+                String[] partes = codigo.split("-");
+                if (partes.length == 2) {
+                    int numero = Integer.parseInt(partes[1]);
+                    switch (partes[0]) {
+                        case "SM"  -> maxSm = Math.max(maxSm, numero);
+                        case "NB"  -> maxNb = Math.max(maxNb, numero);
+                        case "CON" -> maxCon = Math.max(maxCon, numero);
+                    }
+                }
+            }
+
+            OrdenTrabajo.inicializarContadores(maxSm, maxNb, maxCon);
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al sincronizar contadores de OT: " + e.getMessage(), e);
+        }
+    }
 }
 
