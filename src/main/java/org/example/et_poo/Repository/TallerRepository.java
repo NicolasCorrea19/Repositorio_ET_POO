@@ -95,7 +95,7 @@ public class TallerRepository {
         return nuevaOrden;
     }
 
-    public void avanzarEstadoOrden(String codigoOt) {
+    public void avanzarEstadoOrden(String codigoOt) throws SQLException{
         OrdenTrabajo orden = ordenDAO.buscarPorCodigo(codigoOt);
         if (orden == null) {
             throw new IllegalArgumentException("No existe la orden con código " + codigoOt);
@@ -104,19 +104,19 @@ public class TallerRepository {
         ordenDAO.actualizar(orden);
     }
 
-    public OrdenTrabajo buscarOrden(String codigoOt) {
+    public OrdenTrabajo buscarOrden(String codigoOt) throws SQLException{
         return ordenDAO.buscarPorCodigo(codigoOt);
     }
 
-    public List<OrdenTrabajo> listarTodasLasOrdenes() {
+    public List<OrdenTrabajo> listarTodasLasOrdenes() throws SQLException{
         return ordenDAO.listarTodas();
     }
 
-    public List<OrdenTrabajo> listarOrdenesActivas() {
+    public List<OrdenTrabajo> listarOrdenesActivas() throws SQLException{
         return ordenDAO.listarActivas();
     }
 
-    public List<OrdenTrabajo> listarOrdenesPorCliente(String rut) {
+    public List<OrdenTrabajo> listarOrdenesPorCliente(String rut) throws SQLException{
         return ordenDAO.listarPorClientes(rut);
     }
 

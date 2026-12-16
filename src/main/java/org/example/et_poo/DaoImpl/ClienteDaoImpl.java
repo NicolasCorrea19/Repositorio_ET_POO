@@ -14,7 +14,7 @@ import java.util.Optional;
 
 public class ClienteDaoImpl implements ClienteDAO {
     @Override
-    public void guardar(Cliente cliente){
+    public void guardar(Cliente cliente) throws SQLException{
         String sql = "INSERT INTO CLIENTE (RUT, NOMBRE_COMPLETO, CORREO) VALUES (?, ?, ?)";
         try (Connection conn = ConexionDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)){

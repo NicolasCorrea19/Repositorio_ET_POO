@@ -5,10 +5,11 @@ import org.example.et_poo.Dao.OrdenTrabajoDAO;
 import org.example.et_poo.Model.Cliente;
 import org.example.et_poo.Model.OrdenTrabajo;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class ClienteController {
-    private final ClienteDAO clienteDAO;
+    private final ClienteDAO clienteDAO ;
     private final OrdenTrabajoDAO ordenTrabajoDAO;
 
 
@@ -18,7 +19,7 @@ public class ClienteController {
     }
 
 
-    public Cliente registrarCliente(String rut, String nombreCompleto, String correo) {
+    public Cliente registrarCliente(String rut, String nombreCompleto, String correo) throws SQLException {
         Cliente nuevoCliente = new Cliente(rut, nombreCompleto, correo);
 
         if (clienteDAO.buscarPorRut(nuevoCliente.getRut()) != null) {
@@ -29,17 +30,17 @@ public class ClienteController {
         return nuevoCliente;
     }
 
-    public Cliente buscarClientePorRut(String rut) {
+    public Cliente buscarClientePorRut(String rut) throws SQLException{
         if (rut == null || rut.trim().isEmpty()) {
             throw new IllegalArgumentException("Debe ingresar un RUT para buscar.");
         }
         return clienteDAO.buscarPorRut(rut.trim().toUpperCase());
     }
 
-    public List<Cliente> listClientes() {
+    public List<Cliente> listClientes() throws SQLException {
         return clienteDAO.listarTodos();
     }
-    public Cliente actualizarCliente(String rut, String nuevoNombre, String nuevoCorreo) {
+    public Cliente actualizarCliente(String rut, String nuevoNombre, String nuevoCorreo) throws SQLException{
         Cliente existente = buscarClientePorRut(rut);
         if (existente == null) {
             throw new IllegalArgumentException("No se encontró ningún cliente con el RUT: " + rut);
@@ -54,7 +55,7 @@ public class ClienteController {
         }
         return existente;
     }
-    public void eliminarCliente(String rut) {
+    public void eliminarCliente(String rut) throws SQLException{
         Cliente existente = buscarClientePorRut(rut);
         if (existente == null) {
             throw new IllegalArgumentException("No existe un cliente con el RUT: " + rut);

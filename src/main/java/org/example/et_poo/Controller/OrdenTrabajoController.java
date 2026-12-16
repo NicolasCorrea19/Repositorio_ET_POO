@@ -4,6 +4,7 @@ import org.example.et_poo.Dao.ClienteDAO;
 import org.example.et_poo.Dao.OrdenTrabajoDAO;
 import org.example.et_poo.Model.*;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class OrdenTrabajoController {
@@ -15,7 +16,7 @@ public class OrdenTrabajoController {
         this.clienteDAO = clienteDAO;
     }
 
-    public OrdenTrabajo crearOrdenTrabajo(String rutCliente, Dispositivo dispositivo) {
+    public OrdenTrabajo crearOrdenTrabajo(String rutCliente, Dispositivo dispositivo) throws SQLException{
         if (dispositivo == null) {
             throw new IllegalArgumentException("Debe proporcionar un dispositivo válido.");
         }
@@ -48,19 +49,19 @@ public class OrdenTrabajoController {
         return nuevaOrden;
     }
 
-    public void avanzarEstadoOrden(String codigoOrden) {
+    public void avanzarEstadoOrden(String codigoOrden) throws SQLException{
         OrdenTrabajo orden = buscarPorCodigo(codigoOrden);
 
         orden.avanzarEstado();
         ordenDAO.actualizar(orden);
     }
 
-    public int obtenerPresupuesto(String codigoOrden) {
+    public int obtenerPresupuesto(String codigoOrden) throws SQLException{
         OrdenTrabajo orden = buscarPorCodigo(codigoOrden);
         return orden.calcularCostoEstimado();
     }
 
-    public OrdenTrabajo buscarPorCodigo(String codigoOrden) {
+    public OrdenTrabajo buscarPorCodigo(String codigoOrden) throws SQLException{
         if (codigoOrden == null || codigoOrden.trim().isEmpty()) {
             throw new IllegalArgumentException("Debe ingresar el código de la orden de trabajo.");
         }
@@ -71,15 +72,15 @@ public class OrdenTrabajoController {
         return orden;
     }
 
-    public List<OrdenTrabajo> listarTodasLasOrdenes() {
+    public List<OrdenTrabajo> listarTodasLasOrdenes() throws SQLException{
         return ordenDAO.listarTodas();
     }
 
-    public List<OrdenTrabajo> listarOrdenesEnTaller() {
+    public List<OrdenTrabajo> listarOrdenesEnTaller() throws SQLException{
         return ordenDAO.listarActivas();
     }
 
-    public OrdenTrabajo actualizarDispositivoDeOrden(String codigoOrden, Dispositivo dispositivoActualizado) {
+    public OrdenTrabajo actualizarDispositivoDeOrden(String codigoOrden, Dispositivo dispositivoActualizado) throws SQLException{
         if (dispositivoActualizado == null) {
             throw new IllegalArgumentException("Debe proporcionar los datos del dispositivo.");
         }
@@ -99,7 +100,7 @@ public class OrdenTrabajoController {
         return orden;
     }
 
-    public void eliminarOrdenTrabajo(String codigoOrden) {
+    public void eliminarOrdenTrabajo(String codigoOrden) throws SQLException{
         OrdenTrabajo orden = buscarPorCodigo(codigoOrden);
 
         boolean eliminada = ordenDAO.eliminar(orden.getCodigo());
@@ -108,7 +109,7 @@ public class OrdenTrabajoController {
         }
     }
 
-    private void validarCapacidadTaller(Dispositivo nuevoDispositivo) {
+    private void validarCapacidadTaller(Dispositivo nuevoDispositivo) throws SQLException{
         List<OrdenTrabajo> activas = ordenDAO.listarActivas();
 
         if (nuevoDispositivo instanceof Smartphone) {

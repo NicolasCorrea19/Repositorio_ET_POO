@@ -21,7 +21,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
         """;
 
     @Override
-    public void guardar(OrdenTrabajo orden) {
+    public void guardar(OrdenTrabajo orden) throws SQLException{
         String sql = """
             INSERT INTO ORDENES_TRABAJO (CODIGO_OT, RUT_CLIENTE, FECHA_INGRESO, INDICE_ESTADO)
             VALUES (?, ?, ?, ?)
@@ -44,7 +44,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
     }
 
     @Override
-    public OrdenTrabajo buscarPorCodigo(String codigo) {
+    public OrdenTrabajo buscarPorCodigo(String codigo) throws SQLException{
         String sql = SELECT_BASE + " WHERE o.CODIGO_OT = ?";
 
         try (Connection conn = ConexionDB.getConnection();
@@ -60,12 +60,12 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
     }
 
     @Override
-    public List<OrdenTrabajo> listarTodas() {
+    public List<OrdenTrabajo> listarTodas() throws SQLException {
         return consultarLista(SELECT_BASE + " ORDER BY o.CODIGO_OT", null);
     }
 
     @Override
-    public List<OrdenTrabajo> listarActivas() {
+    public List<OrdenTrabajo> listarActivas() throws SQLException{
         int estadoFinal = OrdenTrabajo.ESTADOS_VALIDOS.length - 1;
         return consultarLista(
                 SELECT_BASE + " WHERE o.INDICE_ESTADO < " + estadoFinal + " ORDER BY o.CODIGO_OT",
@@ -74,7 +74,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
     }
 
     @Override
-    public List<OrdenTrabajo> listarPorClientes(String rutCliente) {
+    public List<OrdenTrabajo> listarPorClientes(String rutCliente) throws SQLException{
         return consultarLista(
                 SELECT_BASE + " WHERE o.RUT_CLIENTE = ? ORDER BY o.CODIGO_OT",
                 rutCliente.trim().toUpperCase()
@@ -82,7 +82,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
     }
 
     @Override
-    public void actualizar(OrdenTrabajo orden) {
+    public void actualizar(OrdenTrabajo orden) throws SQLException{
         String sql = "UPDATE ORDENES_TRABAJO SET INDICE_ESTADO = ? WHERE CODIGO_OT = ?";
 
         try (Connection conn = ConexionDB.getConnection();
@@ -100,7 +100,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
     }
 
     @Override
-    public boolean eliminar(String codigo) {
+    public boolean eliminar(String codigo){
         // Gracias a ON DELETE CASCADE en Oracle, al borrar la orden se borra su dispositivo
         String sql = "DELETE FROM ORDENES_TRABAJO WHERE CODIGO_OT = ?";
 
@@ -116,7 +116,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
 
     // --- Helpers internos ---
 
-    private List<OrdenTrabajo> consultarLista(String sql, String param) {
+    private List<OrdenTrabajo> consultarLista(String sql, String param){
         List<OrdenTrabajo> lista = new ArrayList<>();
         try (Connection conn = ConexionDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -158,7 +158,7 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
         int maxNb = 0;
         int maxCon = 0;
 
-        try (Connection conn = ConexionOracle.getConnection();
+        try (Connection conn = ConexionDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 

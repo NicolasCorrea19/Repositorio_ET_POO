@@ -5,6 +5,7 @@ import org.example.et_poo.Dao.OrdenTrabajoDAO;
 import org.example.et_poo.Model.Dispositivo;
 import org.example.et_poo.Model.OrdenTrabajo;
 
+import java.sql.SQLException;
 import java.util.List;
 
 
@@ -66,7 +67,7 @@ public class DispositivoController {
         return dispositivoActualizado;
     }
 
-    public void eliminarDispositivo(String codigoOrden) {
+    public void eliminarDispositivo(String codigoOrden) throws SQLException {
         String codigoLimpio = codigoOrden != null ? codigoOrden.trim().toUpperCase() : "";
         buscarPorCodigoOrden(codigoLimpio);
 
