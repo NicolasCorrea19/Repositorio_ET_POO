@@ -5,5 +5,7 @@ module org.example.et_poo {
 
 
     opens org.example.et_poo to javafx.fxml;
+    opens org.example.et_poo.Controller to javafx.fxml;
     exports org.example.et_poo;
+    exports org.example.et_poo.Controller;
 }
