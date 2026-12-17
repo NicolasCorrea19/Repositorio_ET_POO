@@ -114,8 +114,6 @@ public class DispositivoDaoImpl implements DispositivoDAO {
         }
     }
 
-    // --- Helpers internos ---
-
     private List<Dispositivo> consultarLista(String sql, String param) {
         List<Dispositivo> lista = new ArrayList<>();
         try (Connection conn = ConexionDB.getConnection();

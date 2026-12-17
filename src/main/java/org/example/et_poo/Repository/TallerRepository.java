@@ -26,10 +26,8 @@ public class TallerRepository {
         this.clienteDAO = new ClienteDaoImpl();
         this.ordenDAO = new OrdenTrabajoDaoImpl();
         this.dispositivoDAO = new DispositivoDaoImpl();
-        this.ordenDAO.sincronizarContadores(); // Evita códigos OT repetidos al reiniciar
+        this.ordenDAO.sincronizarContadores();
     }
-
-    // ==================== CLIENTES ====================
 
     public void registrarCliente(Cliente cliente) throws SQLException {
         if (clienteDAO.buscarPorRut(cliente.getRut()) != null) {
@@ -57,15 +55,11 @@ public class TallerRepository {
         return clienteDAO.eliminar(rut);
     }
 
-    // ==================== ÓRDENES DE TRABAJO ====================
-
     public OrdenTrabajo registrarOrden(Cliente cliente, Dispositivo dispositivo) throws SQLException {
-        // 1. Asegurar que el cliente exista en la BD
         if (clienteDAO.buscarPorRut(cliente.getRut()) == null) {
             clienteDAO.guardar(cliente);
         }
 
-        // 2. Validar R2: Máximo 3 dispositivos activos en taller por cliente
         long activasCliente = ordenDAO.listarPorClientes(cliente.getRut()).stream()
                 .filter(o -> !o.estaFinalizada())
                 .count();
@@ -73,7 +67,6 @@ public class TallerRepository {
             throw new IllegalStateException("R2: El cliente ya tiene " + MAX_POR_CLIENTE + " dispositivos en taller.");
         }
 
-        // 3. Validar R3: Capacidad máxima en taller por tipo de dispositivo
         String tipo = dispositivo.getTipo().toUpperCase();
         int limite = switch (tipo) {
             case "SMARTPHONE" -> MAX_SMARTPHONES;
@@ -89,7 +82,6 @@ public class TallerRepository {
             throw new IllegalStateException("R3: Capacidad máxima alcanzada para " + tipo + " (" + limite + ").");
         }
 
-        // 4. Crear y guardar la orden (junto a su dispositivo)
         OrdenTrabajo nuevaOrden = new OrdenTrabajo(cliente, dispositivo);
         ordenDAO.guardar(nuevaOrden);
         return nuevaOrden;
@@ -123,8 +115,6 @@ public class TallerRepository {
     public boolean eliminarOrden(String codigoOt) {
         return ordenDAO.eliminar(codigoOt);
     }
-
-    // ==================== DISPOSITIVOS ====================
 
     public List<Dispositivo> listarDispositivosPorTipo(String tipo) {
         return dispositivoDAO.listarPorTipo(tipo);

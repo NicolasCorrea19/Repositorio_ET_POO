@@ -109,11 +109,7 @@ public class OrdenTrabajo {
 
     @Override
     public String toString() {
-        return codigo + " | " + fechaIngreso
-                + " | Estado: " + getEstado()
-                + " | Cliente: " + cliente.getNombreCompleto()
-                + " | Equipo: " + dispositivo.getMarca() + " " + dispositivo.getModelo()
-                + " | Costo: $" + calcularCostoEstimado();
+        return codigo + " | " + fechaIngreso + " | Estado: " + getEstado() + " | Cliente: " + cliente.getNombreCompleto() + " | Equipo: " + dispositivo.getMarca() + " " + dispositivo.getModelo() + " | Costo: $" + calcularCostoEstimado();
     }
     public static void inicializarContadores(int maxSm, int maxNb, int maxCon) {
         contadorSmartphone = maxSm;

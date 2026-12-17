@@ -278,8 +278,6 @@ public class OrdenTrabajoController {
         alert.showAndWait();
     }
 
-    // ==================== LÓGICA DE NEGOCIO ====================
-
     public OrdenTrabajo crearOrdenTrabajo(String rutCliente, Dispositivo dispositivo) throws SQLException {
         if (dispositivo == null) {
             throw new IllegalArgumentException("Debe proporcionar un dispositivo válido.");

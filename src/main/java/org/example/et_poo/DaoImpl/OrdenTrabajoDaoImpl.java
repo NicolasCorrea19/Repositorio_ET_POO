@@ -114,8 +114,6 @@ public class OrdenTrabajoDaoImpl implements OrdenTrabajoDAO {
         }
     }
 
-    // --- Helpers internos ---
-
     private List<OrdenTrabajo> consultarLista(String sql, String param){
         List<OrdenTrabajo> lista = new ArrayList<>();
         try (Connection conn = ConexionDB.getConnection();
