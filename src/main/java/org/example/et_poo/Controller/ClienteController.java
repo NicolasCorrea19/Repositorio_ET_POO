@@ -33,7 +33,6 @@ public class ClienteController {
     @FXML private TableColumn<Cliente, String> colNombreCliente;
     @FXML private TableColumn<Cliente, String> colCorreoCliente;
 
-    // Constructor vacío obligatorio para que JavaFX (FXMLLoader) pueda cargar la vista
     public ClienteController() {
         this.clienteDAO = new ClienteDaoImpl();
         this.ordenTrabajoDAO = new OrdenTrabajoDaoImpl();
@@ -46,14 +45,12 @@ public class ClienteController {
 
     @FXML
     public void initialize() {
-        // Configurar columnas de la tabla
         colRutCliente.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getRut()));
         colNombreCliente.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getNombreCompleto()));
         colCorreoCliente.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCorreo()));
 
         tblClientes.setItems(listaClientes);
 
-        // Al hacer clic en una fila, rellena los campos del formulario
         tblClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
             if (seleccionado != null) {
                 txtRutCliente.setText(seleccionado.getRut());

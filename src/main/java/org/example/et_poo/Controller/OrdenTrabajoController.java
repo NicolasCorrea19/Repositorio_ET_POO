@@ -27,7 +27,7 @@ public class OrdenTrabajoController {
     private final ClienteDAO clienteDAO;
     private final ObservableList<OrdenTrabajo> listaOrdenes = FXCollections.observableArrayList();
 
-    // Formulario nueva orden
+
     @FXML private TextField txtRutOrden;
     @FXML private ComboBox<String> cbTipoDispositivo;
     @FXML private TextField txtMarca;
@@ -50,7 +50,6 @@ public class OrdenTrabajoController {
 
     @FXML private Label lblMensajeOrden;
 
-    // Filtros y tabla de seguimiento
     @FXML private TextField txtBuscarCodigoOrden;
     @FXML private ComboBox<String> cbFiltroTipo;
     @FXML private CheckBox chkSoloActivas;
@@ -76,11 +75,10 @@ public class OrdenTrabajoController {
 
     @FXML
     public void initialize() {
-        // Configurar paneles de dispositivo
+
         actualizarPanelesEspecificos(null);
         cbTipoDispositivo.valueProperty().addListener((obs, anterior, nuevoTipo) -> actualizarPanelesEspecificos(nuevoTipo));
 
-        // Configurar columnas de la tabla
         colCodigoOrden.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCodigo()));
         colFechaOrden.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getFechaIngreso())));
         colClienteOrden.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCliente().getNombreCompleto()));
@@ -102,7 +100,7 @@ public class OrdenTrabajoController {
         paneConsola.setDisable(!"Consola".equalsIgnoreCase(tipo));
     }
 
-    // ==================== EVENTOS DEL FORMULARIO ====================
+
 
     @FXML
     public void crearOrden() {
@@ -179,8 +177,6 @@ public class OrdenTrabajoController {
 
         actualizarPanelesEspecificos(null);
     }
-
-    // ==================== EVENTOS DE LA TABLA ====================
 
     @FXML
     public void buscarOrden() {
