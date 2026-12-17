@@ -66,7 +66,7 @@ public class ClienteController {
     public void registrarCliente() {
         try {
             Cliente nuevoCliente = new Cliente(
-                    txtRutCliente.getText(),
+                    rutLimpiar(txtRutCliente.getText()),
                     txtNombreCliente.getText(),
                     txtCorreoCliente.getText()
             );
@@ -96,7 +96,7 @@ public class ClienteController {
         }
 
         try {
-            Cliente encontrado = clienteDAO.buscarPorRut(rut.trim().toUpperCase());
+            Cliente encontrado = clienteDAO.buscarPorRut(rutLimpiar(rut));
             if (encontrado == null) {
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Sin resultados", "No se encontró un cliente con el RUT " + rut);
                 return;
@@ -120,7 +120,7 @@ public class ClienteController {
         }
 
         try {
-            Cliente existente = clienteDAO.buscarPorRut(rut.trim().toUpperCase());
+            Cliente existente = clienteDAO.buscarPorRut(rutLimpiar(rut));
             if (existente == null) {
                 mostrarAlerta(Alert.AlertType.WARNING, "No encontrado", "No existe ningún cliente con el RUT " + rut);
                 return;
@@ -152,7 +152,7 @@ public class ClienteController {
         }
 
         try {
-            Cliente existente = clienteDAO.buscarPorRut(rut.trim().toUpperCase());
+            Cliente existente = clienteDAO.buscarPorRut(rutLimpiar(rut));
             if (existente == null) {
                 mostrarAlerta(Alert.AlertType.WARNING, "No encontrado", "No existe un cliente con el RUT " + rut);
                 return;
@@ -196,5 +196,10 @@ public class ClienteController {
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
+    }
+
+    private String rutLimpiar(String rut) {
+        if (rut == null) return "";
+        return rut.replace(".", "").trim().toUpperCase();
     }
 }

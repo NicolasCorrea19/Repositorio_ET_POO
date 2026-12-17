@@ -285,7 +285,8 @@ public class OrdenTrabajoController {
             throw new IllegalArgumentException("Debe proporcionar un dispositivo válido.");
         }
 
-        Cliente cliente = clienteDAO.buscarPorRut(rutCliente != null ? rutCliente.trim().toUpperCase() : "");
+        String rutLimpio = rutCliente != null ? rutCliente.replace(".", "").trim().toUpperCase() : "";
+        Cliente cliente = clienteDAO.buscarPorRut(rutLimpio);
         if (cliente == null) {
             throw new IllegalArgumentException("No se encontró ningún cliente con el RUT ingresado.");
         }
